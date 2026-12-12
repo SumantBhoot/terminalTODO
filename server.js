@@ -7,7 +7,7 @@ import {
     deleteHandler,
 } from "./routeHandlers/routeHandlers.js";
 import { sendResponse } from "./utils/sendResponse.js";
-import { handleError } from "./errorHandler/errorHandler.js";
+import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
 
 const PORT = process.env.PORT || 8000;
 const HOST = "127.0.0.1";
@@ -16,25 +16,26 @@ export const BASE_URL = `http://${HOST}:${PORT}`;
 const server = http.createServer(async (req, res) => {
     try {
         // Static files
-        if (!req.url.startsWith("/api")) {
+        if (req.url !== "/api" && !req.url.startsWith("/api/")) {
             if (req.method === "GET") {
                 return await serveStatic(req, res);
             }
-            return sendResponse(
-                res,
-                "Only GET method allowed for static file requests.",
-                405,
-                { allow: "GET", "Content-Type": "text/plain" },
-            );
+            throw new AppError("Only GET methods allowed for static file requests", {
+                errorCode: ERROR_CODES.METHOD_NOT_ALLOWED,
+                headers: { allow: "GET" },
+                api: false
+            })
         }
-    } catch (errCode) {
-        handleError(res, errCode, )
+
+
+    } catch (err) {
+        return handleError(res, err)
     }
 
     // TODO: make a route validator utility and check thru that first
-    if (validateRoute(req.url)) {
-    } else {
-    }
+    // if (validateRoute(req.url)) {
+    // } else {
+    // }
     // Invalid routes
     if (
         (req.url.startsWith("/api/todos") ||

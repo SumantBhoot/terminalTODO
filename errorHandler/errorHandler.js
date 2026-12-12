@@ -1,4 +1,7 @@
-import { sendApiResponse } from "../sendApiResponse"
+import { sendApiResponse } from "../utils/sendApiResponse.js";
+import { sendResponse } from "../utils/sendResponse.js";
+import fs from "node:fs/promises";
+import path from "node:path";
 
 export const ERROR_CODES = {
     INVALID_JSON: "INVALID_JSON",
@@ -8,18 +11,19 @@ export const ERROR_CODES = {
     PAYLOAD_TOO_LARGE: "PAYLOAD_TOO_LARGE",
     UNSUPPORTED_MEDIA_TYPE: "UNSUPPORTED_MEDIA_TYPE",
     INTERNAL: "INTERNAL",
-}
+};
 
 const ERRORS = {
     INVALID_JSON: {
         statusCode: 400,
         errorCode: "INVALID_JSON",
-        message: 'The request body contains invalid JSON.',
+        message: "The request body contains invalid JSON.",
     },
     VALIDATION: {
         statusCode: 400,
         errorCode: "VALIDATION",
-        message: 'The request body is missing required fields or contains invalid data.',
+        message:
+            "The request body is missing required fields or contains invalid data.",
         // fields: {
 
         // } TODO
@@ -27,45 +31,102 @@ const ERRORS = {
     NOT_FOUND: {
         statusCode: 404,
         errorCode: "NOT_FOUND",
-        message: 'The requested resource was not found.',
+        message: "The requested resource was not found.",
     },
     METHOD_NOT_ALLOWED: {
         statusCode: 405,
         errorCode: "METHOD_NOT_ALLOWED",
-        message: 'The HTTP method used is not allowed for the requested resource.',
+        message:
+            "The HTTP method used is not allowed for the requested resource.",
     },
     PAYLOAD_TOO_LARGE: {
         statusCode: 413,
         errorCode: "PAYLOAD_TOO_LARGE",
-        message: 'The request payload is too large.',
+        message: "The request payload is too large.",
     },
     UNSUPPORTED_MEDIA_TYPE: {
         statusCode: 415,
         errorCode: "UNSUPPORTED_MEDIA_TYPE",
-        message: 'The request content type is not supported.',
+        message: "The request content type is not supported.",
     },
     INTERNAL: {
         statusCode: 500,
         errorCode: "INTERNAL",
-        message: 'An internal server error occurred.',
+        message: "An internal server error occurred.",
     },
+};
+
+const html404 = await fs.readFile(path.join("public", "404.html"));
+
+const NON_API_ERRORS = {
+    METHOD_NOT_ALLOWED: {
+        statusCode: 405,
+        message: "Only GET method allowed for non-api requests",
+    },
+    VALIDATION: {
+        statusCode: 400,
+        message: "Request url is invalid",
+    },
+    NOT_FOUND: {
+        statusCode: 404,
+        message: html404,
+    },
+    INTERNAL: {
+        statusCode: 500,
+        message: "Sorry, Internal Server Error",
+    },
+};
+
+export class AppError extends Error {
+    constructor(
+        message,
+        { errorCode, headers = {}, api = true, field = "" } = {},
+    ) {
+        super(message);
+        this.errorCode = errorCode;
+        this.headers = headers;
+        this.api = api;
+        this.field = field;
+    }
 }
 
+// console.log(new AppError("oops"))
+// new AppError("app")
 
-export function handleError(res, errorCode, field = '') {
-    const error = ERRORS[errorCode]
-    // if (error.errorCode === "VALIDATION") {
-    //      TODO
-    // }
+export function handleError(res, err) {
+    if (!(err instanceof AppError)) {
+        console.error(err);
+        return handleError(
+            res,
+            new AppError("Unexpected Error!", {
+                errorCode: ERROR_CODES.INTERNAL,
+            }),
+        );
+    }
+
+    const { errorCode, headers, api, field } = err;
+    if (!api) {
+        const error = NON_API_ERRORS[errorCode];
+        return sendResponse(res, error.message, error.statusCode, {
+            ...headers,
+            "Content-Type":
+                error.statusCode === 404
+                    ? "text/html; charset=utf-8"
+                    : "text/plain",
+        });
+    }
+
+    const error = ERRORS[errorCode];
     sendApiResponse(
         res,
         JSON.stringify({
-            "error": {
-                "code": errorCode,
-                "message": error.message,
+            error: {
+                code: errorCode,
+                message: error.message,
                 // "field" is only present on VALIDATION errors that concern a single field.
-            }
+            },
         }),
-        error.statusCode
-    )
+        error.statusCode,
+        headers,
+    );
 }

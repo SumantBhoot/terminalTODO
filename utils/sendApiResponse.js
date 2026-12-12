@@ -1,4 +1,4 @@
-import { sendResponse } from "./utils/sendResponse";
+import { sendResponse } from "./sendResponse.js";
 
 export function sendApiResponse(res, content, statusCode = 200, headers = {}) {
     res.setHeader('Content-Type', "application/json; charset=utf-8")
