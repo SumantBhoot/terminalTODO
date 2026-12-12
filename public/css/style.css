@@ -1,0 +1,263 @@
+@font-face {
+  font-family: "Cascadia Mono";
+  src: url("/fonts/cascadia-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cascadia Mono";
+  src: url("/fonts/cascadia-mono-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Windows Terminal's Campbell background, with Claude Code's classic dark accents on top. */
+:root {
+  --bg: #0c0c0c;
+  --fg: #e6e6e6;
+  --dim: #999999;
+  --faint: #505050;
+  --border: #888888;
+  --claude: #d77757;
+  --permission: #b1b9f9;
+  --mode: #af87ff;
+  --raw: #fd5db1;
+  --good: #4eba65;
+  --bad: #ff6b80;
+  --warn: #ffc107;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --dim: #666666;
+  --faint: #afafaf;
+  --border: #999999;
+  --claude: #b4532f;
+  --permission: #5769f7;
+  --mode: #8700ff;
+  --raw: #d6006f;
+  --good: #2c7a39;
+  --bad: #ab2b3f;
+  --warn: #966c1e;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.4 "Cascadia Mono", "Cascadia Code", Consolas, Menlo, "DejaVu Sans Mono",
+    "Segoe UI Symbol", monospace;
+  font-variant-ligatures: none;
+}
+
+p, h1, h2, ul, ol, dl, dd, pre { margin: 0; padding: 0; font: inherit; }
+ul, ol { list-style: none; }
+b { font-weight: 700; }
+a { color: var(--permission); }
+
+::selection { background: var(--claude); color: #0c0c0c; }
+
+:focus-visible { outline: 1px solid var(--claude); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.screen {
+  max-width: 120ch;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.dim { color: var(--dim); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+.claude { color: var(--claude); }
+.permission { color: var(--permission); }
+
+/* Welcome box */
+
+.welcome {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--claude);
+  border-radius: 6px;
+  padding: 0.35rem 1.5ch 0.5rem;
+  margin-bottom: 1.4em;
+}
+
+.welcome-body { padding-left: 2ch; }
+.welcome p + p, .welcome-body { margin-top: 0.7em; }
+
+.tips { padding-left: 1ch; margin-bottom: 1.4em; }
+.tips li { display: grid; grid-template-columns: 3ch 1fr; }
+
+/* Transcript */
+
+.boot-fail { color: var(--dim); max-width: 70ch; }
+
+.entry { margin-bottom: 1.4em; }
+
+.echo {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+/* A result with no block title hangs directly under the line that was typed. */
+.echo + .result { margin-top: -1.4em; }
+
+.block {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  margin-bottom: 0;
+}
+
+.block-title { overflow-wrap: anywhere; }
+
+.result {
+  display: grid;
+  grid-template-columns: 2ch 3ch 1fr;
+  margin-bottom: 1.4em;
+}
+
+.result .elbow { grid-column: 2; color: var(--dim); }
+.result-body { grid-column: 3; min-width: 0; overflow-wrap: anywhere; }
+.result-body pre { white-space: pre-wrap; }
+
+/* The HTTP exchange behind each block. Ctrl+O shows it. */
+
+.wire { display: none; color: var(--dim); margin-top: 0.4em; }
+body.verbose .wire { display: block; }
+.wire pre { white-space: pre-wrap; padding-left: 2ch; }
+
+/* Todo rows */
+
+.todo {
+  display: grid;
+  grid-template-columns: 2ch minmax(3ch, max-content) 1fr;
+  overflow-wrap: anywhere;
+}
+
+.todo-id { color: var(--dim); padding-right: 1ch; text-align: right; }
+.todo-main { min-width: 0; }
+.todo.done .todo-text { text-decoration: line-through; }
+.todo.done { color: var(--dim); }
+.todo.in_progress .todo-text, .todo.in_progress .todo-box { color: var(--claude); font-weight: 700; }
+.todo-tag { color: var(--permission); }
+.todo-pri.high { color: var(--bad); }
+.todo-pri.low { color: var(--dim); }
+
+.pairs { display: grid; grid-template-columns: max-content 1fr; column-gap: 2ch; }
+.pairs dt { color: var(--dim); }
+
+.bar { color: var(--claude); }
+
+/* Pinned list above the prompt */
+
+.pinned { margin-bottom: 0.7em; }
+.pinned .result { margin-bottom: 0; }
+.activity { display: grid; grid-template-columns: 2ch 1fr; color: var(--claude); min-height: 1.4em; }
+.activity.idle { color: var(--dim); }
+
+/* Prompt */
+
+.prompt {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 1ch;
+}
+
+.prompt.raw { border-color: var(--raw); }
+.prompt.raw .prompt-glyph { color: var(--raw); }
+.prompt-glyph { color: var(--dim); }
+
+.prompt-input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  caret-color: var(--fg);
+  caret-shape: block;
+}
+
+.prompt-input::placeholder { color: var(--dim); opacity: 1; }
+.prompt:focus-within:not(.raw) { border-color: var(--claude); }
+
+.menu { padding: 0.2rem 2ch 0; }
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 36ch 1fr;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.menu-item[aria-selected="true"] { color: var(--permission); }
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30ch, 1fr));
+  gap: 0 3ch;
+  padding: 0.2rem 2ch 0;
+  color: var(--dim);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 2ch;
+  flex-wrap: wrap;
+  padding: 0.2rem 2ch 0;
+  color: var(--dim);
+}
+
+.footer .mode { color: var(--mode); }
+.footer .rawmode { color: var(--raw); }
+
+/* Permission dialog */
+
+.dialog {
+  border: 1px solid var(--permission);
+  border-radius: 6px;
+  padding: 0.35rem 1.5ch 0.5rem;
+  outline: none;
+}
+
+.dialog h2 { color: var(--permission); font-weight: 700; }
+.dialog-body { padding: 0.7em 2ch; overflow-wrap: anywhere; }
+
+.option { display: grid; grid-template-columns: 2ch 1fr; cursor: pointer; }
+.option[aria-selected="true"] { color: var(--permission); }
+
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .screen { padding: 0.75rem; }
+  /* 16px keeps iOS from zooming the page when the prompt takes focus. */
+  .prompt-input { font-size: 16px; }
+  .menu { padding-inline: 1ch; }
+  .menu-item { grid-template-columns: 1fr; padding-block: 0.3rem; }
+  .menu-about { padding-left: 2ch; }
+  .option { padding-block: 0.4rem; }
+}

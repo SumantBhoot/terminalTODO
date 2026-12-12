@@ -1,0 +1,16 @@
+{
+  "name": "terminaltodo",
+  "version": "1.0.0",
+  "description": "terminal interface TODO",
+  "license": "ISC",
+  "author": "pecman",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

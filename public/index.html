@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terminal Todo</title>
+    <meta name="description" content="A todo list you drive from a terminal prompt.">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/style.css">
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <main class="screen">
+      <h1 class="sr-only">Terminal Todo</h1>
+
+      <section id="transcript" class="transcript" role="log" aria-live="polite" aria-label="Transcript">
+        <!-- Replaced by main.js. If you can read this in the browser, the script did not load. -->
+        <p class="boot-fail">
+          Waiting for /js/main.js. If this message stays, open DevTools and check the
+          Content-Type your server sends for .js files (SPEC.md, section 3).
+        </p>
+      </section>
+
+      <section id="pinned" class="pinned" aria-label="Todo list"></section>
+      <div id="dialog"></div>
+
+      <form id="prompt" class="prompt" autocomplete="off">
+        <label id="prompt-glyph" class="prompt-glyph" for="input" aria-hidden="true">&gt;</label>
+        <textarea id="input" class="prompt-input" rows="1" spellcheck="false" autocapitalize="off"
+          aria-label="Type a todo, or / for commands" aria-controls="menu" aria-autocomplete="list"
+          placeholder="Try &quot;buy oat milk #home !high&quot;"></textarea>
+      </form>
+
+      <ul id="menu" class="menu" role="listbox" aria-label="Commands" hidden></ul>
+      <div id="shortcuts" class="shortcuts" hidden></div>
+
+      <footer id="footer" class="footer">
+        <span id="footer-left" class="footer-left">? for shortcuts</span>
+        <span id="footer-right" class="footer-right" role="status"></span>
+      </footer>
+    </main>
+  </body>
+</html>
