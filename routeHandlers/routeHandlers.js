@@ -8,7 +8,6 @@ import { decodeURL } from "../utils/decodeURL.js";
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 
 export async function serveStatic(req, res) {
-
     let decodedPathname;
     try {
         const url = decodeURL(req.url);
@@ -31,19 +30,20 @@ export async function serveStatic(req, res) {
         });
     }
 
+    const notFoundErrCodes = ["ENOENT", "EISDIR", "ENOTDIR"];
     try {
         const content = await fs.readFile(filePath);
         const contentType = getContentType(path.extname(filePath));
 
         sendResponse(res, content, 200, { "Content-Type": contentType });
     } catch (err) {
-        if (err.code) {
-            throw new Error(err)
+        if (notFoundErrCodes.indexOf(err.code) >= 0) {
+            throw new AppError("Page not found!", {
+                errorCode: ERROR_CODES.NOT_FOUND,
+                api: false,
+            });
         }
-        throw new AppError("Page not found!", {
-            errorCode: ERROR_CODES.NOT_FOUND,
-            api: false
-        })
+        throw new Error(err);
     }
 }
 // M2: Read todos (sections 4, 5.2, 5.3, 6.1 without parameters, 6.2)
@@ -148,20 +148,3 @@ export async function patchHandler(req, res) {
 export async function deleteHandler(req, res) {
     console.log(`DELETE: ${req.url}`);
 }
-
-/**
-    4: {
-        "id": 7,
-        "text": "buy oat milk",
-        "status": "pending",
-        "priority": "high",
-        "tag": "home", (default null)
-        "createdAt": "2026-12-02T09:30:00.000Z", 
-        "updatedAt": "2026-12-02T09:30:00.000Z",
-        "completedAt": null
-        }
-    5.2 Error
-    5.3: Replies: api replies header {Cache-Control: no-store}
-    6.1 w/o params: 
-    6.2 get 1 todo
- */
