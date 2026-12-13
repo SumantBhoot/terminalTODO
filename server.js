@@ -1,4 +1,5 @@
 import http from "node:http";
+import { HOST, PORT, BASE_URL } from "./config.js";
 import {
     serveStatic,
     getHandler,
@@ -8,10 +9,6 @@ import {
 } from "./routeHandlers/routeHandlers.js";
 import { sendResponse } from "./utils/sendResponse.js";
 import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
-
-const PORT = process.env.PORT || 8000;
-const HOST = "127.0.0.1";
-export const BASE_URL = `http://${HOST}:${PORT}`;
 
 const server = http.createServer(async (req, res) => {
     try {
@@ -99,7 +96,7 @@ server.listen(PORT, HOST, () => {
 server.on("error", (err) => {
     if (err.code === "EADDRINUSE") {
         console.log(
-            "Port 8000 is already in use. Stop the other server or set a different PORT.",
+            `Port ${PORT} is already in use. Stop the other server or set a different PORT.`,
         );
     } else {
         console.log(

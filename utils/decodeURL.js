@@ -1,4 +1,4 @@
-import { BASE_URL } from "../server.js";
+import { BASE_URL } from "../config.js";
 
 export function decodeURL(url) {
     const urlObj = new URL(url, BASE_URL);

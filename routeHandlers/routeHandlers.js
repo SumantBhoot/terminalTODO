@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { getContentType } from "../utils/getContentType.js";
-import { BASE_URL } from "../server.js";
+import { BASE_URL } from "../config.js";
 import { sendResponse } from "../utils/sendResponse.js";
 import { parseNumber } from "../utils/parseNumber.js";
 import { decodeURL } from "../utils/decodeURL.js";
