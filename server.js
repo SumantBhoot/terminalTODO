@@ -8,6 +8,8 @@ import {
     deleteHandler,
 } from "./routeHandlers/routeHandlers.js";
 import { sendResponse } from "./utils/sendResponse.js";
+import { validateApiRoute } from "./utils/validateApiRoute.js";
+import { validateApiMethods } from "./utils/validateApiMethods.js";
 import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
 
 const server = http.createServer(async (req, res) => {
@@ -24,39 +26,12 @@ const server = http.createServer(async (req, res) => {
             })
         }
 
+        await validateApiRoute(req)
 
-    } catch (err) {
-        return handleError(res, err)
-    }
+        // console.log(req.url, req.method, req.decodedUrl)
 
-    // TODO: make a route validator utility and check thru that first
-    // if (validateRoute(req.url)) {
-    // } else {
-    // }
-    // Invalid routes
-    if (
-        (req.url.startsWith("/api/todos") ||
-            req.url.startsWith("/api/stats") ||
-            req.url.startsWith("/api/events")) === false
-    ) {
-        return sendResponse(
-            res,
-            JSON.stringify({
-                error: {
-                    code: "NOT_FOUND",
-                    message: "Wrong route bro :(",
-                },
-            }),
-            404,
-            {
-                "content-type": "application/json; charset=utf-8",
-                "cache-control": "no-store",
-            },
-        );
-    }
-
-    // /api routes
-    try {
+        validateApiMethods(req)
+        
         if (req.method === "GET") {
             return await getHandler(req, res);
         }
@@ -69,24 +44,10 @@ const server = http.createServer(async (req, res) => {
         if (req.method === "DELETE") {
             return await deleteHandler(req, res);
         }
-    } catch (err) {}
 
-    // Any other method
-    sendResponse(
-        res,
-        JSON.stringify({
-            error: {
-                code: "METHOD_NOT_ALLOWED",
-                message: "Wrong method bro :(",
-            },
-        }),
-        405,
-        {
-            Allow: "GET, POST, PATCH, DELETE",
-            "content-type": "application/json; charset=utf-8",
-            "cache-control": "no-store",
-        },
-    );
+    } catch (err) {
+        return handleError(res, err)
+    }
 });
 
 server.listen(PORT, HOST, () => {

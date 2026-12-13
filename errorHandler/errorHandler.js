@@ -61,11 +61,11 @@ const html404 = await fs.readFile(path.join("public", "404.html"));
 const NON_API_ERRORS = {
     METHOD_NOT_ALLOWED: {
         statusCode: 405,
-        message: "Only GET method allowed for non-api requests",
+        message: "Only GET method allowed for non-api requests\n\n\n",
     },
     VALIDATION: {
         statusCode: 400,
-        message: "Request url is invalid",
+        message: "Request url is invalid\n\n\n",
     },
     NOT_FOUND: {
         statusCode: 404,
@@ -73,7 +73,7 @@ const NON_API_ERRORS = {
     },
     INTERNAL: {
         statusCode: 500,
-        message: "Sorry, Internal Server Error",
+        message: "Sorry, Internal Server Error\n\n\n",
     },
 };
 
