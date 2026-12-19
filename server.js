@@ -7,7 +7,6 @@ import {
     patchHandler,
     deleteHandler,
 } from "./routeHandlers/routeHandlers.js";
-import { sendResponse } from "./utils/sendResponse.js";
 import { validateApiRoute } from "./utils/validateApiRoute.js";
 import { validateApiMethods } from "./utils/validateApiMethods.js";
 import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
@@ -16,6 +15,7 @@ const server = http.createServer(async (req, res) => {
     try {
         // Static files
         if (req.url !== "/api" && !req.url.startsWith("/api/")) {
+            req.api = false;
             if (req.method === "GET") {
                 return await serveStatic(req, res);
             }
@@ -26,10 +26,9 @@ const server = http.createServer(async (req, res) => {
             })
         }
 
+        req.api = true;
         await validateApiRoute(req)
-
         // console.log(req.url, req.method, req.decodedUrl)
-
         validateApiMethods(req)
         
         if (req.method === "GET") {

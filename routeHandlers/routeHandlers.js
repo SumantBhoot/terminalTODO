@@ -8,16 +8,8 @@ import { decodeURL } from "../utils/decodeURL.js";
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 
 export async function serveStatic(req, res) {
-    let decodedPathname;
-    try {
-        const url = decodeURL(req.url);
-        decodedPathname = url.pathname;
-    } catch (err) {
-        throw new AppError(err.message, {
-            errorCode: ERROR_CODES.VALIDATION,
-            api: false,
-        });
-    }
+    const url = decodeURL(req.url, req.api);
+    const decodedPathname = url.pathname;
 
     const filePath = path.join(
         "public",

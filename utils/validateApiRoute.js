@@ -17,7 +17,7 @@ export async function validateApiRoute(req) {
     }
 
     // passed decodedUrl with req so keep main and id too in it
-    const decodedUrl = decodeURL(url);
+    const decodedUrl = decodeURL(url, req.api);
     const segments = decodedUrl.pathname.split("/").slice(1);
     if (segments.length > 3) {
         throw notFoundError
@@ -29,9 +29,6 @@ export async function validateApiRoute(req) {
     if (main === "todos") {
         if (segments.length === 3) {
             const todoId = segments[2];
-            if (!(await getTodo(todoId))) {
-                throw notFoundError
-            }
             decodedUrl.id = todoId
         }
     } else if (
@@ -41,7 +38,6 @@ export async function validateApiRoute(req) {
         throw notFoundError
     }
 
-    // passing decodedUrl forward with req
-    // console.log(url, req.method, decodedUrl)
+    // passing decodedUrl { pathname, searchParams, main, id } forward with req
     req.decodedUrl = decodedUrl;
 }
