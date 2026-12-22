@@ -1,23 +1,22 @@
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 import { decodeURL } from "./decodeURL.js";
-import { getTodo } from "./getTodos.js";
 
 export async function validateApiRoute(req) {
-    const url = req.url;
+    const pathname = req.pathname;
     const msg = "No such api route exists";
     const notFoundError = new AppError(msg, { errorCode: ERROR_CODES.NOT_FOUND });
 
     // Can change this later maybe /api for something like api health check
-    if (url === "/api") {
+    if (pathname === "/api") {
         throw notFoundError
     }
-    if (!url.startsWith("/api/")) {
+    if (!pathname.startsWith("/api/")) {
         console.error("non-api route in validateApiRoute func!");
         throw notFoundError
     }
 
     // passed decodedUrl with req so keep main and id too in it
-    const decodedUrl = decodeURL(url, req.api);
+    const decodedUrl = decodeURL(req);
     const segments = decodedUrl.pathname.split("/").slice(1);
     if (segments.length > 3) {
         throw notFoundError

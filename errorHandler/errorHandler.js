@@ -90,8 +90,10 @@ export class AppError extends Error {
     }
 }
 
-// console.log(new AppError("oops"))
-// new AppError("app")
+export function isNotFoundErrorCode(errorCode) {
+    const notFoundErrCodes = ["ENOENT", "EISDIR", "ENOTDIR"];
+    return (notFoundErrCodes.indexOf(errorCode) >= 0);
+}
 
 export function handleError(res, err) {
     if (!(err instanceof AppError)) {

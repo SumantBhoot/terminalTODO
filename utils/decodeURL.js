@@ -1,7 +1,7 @@
 import { BASE_URL } from "../config.js";
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 
-export function decodeURL(url, api) {
+export function decodeURL({ url, api }) {
     try {
         const urlObj = new URL(url, BASE_URL);
         if (urlObj.pathname.indexOf("%00") >= 0) {

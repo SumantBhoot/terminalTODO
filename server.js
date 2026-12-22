@@ -10,11 +10,14 @@ import {
 import { validateApiRoute } from "./utils/validateApiRoute.js";
 import { validateApiMethods } from "./utils/validateApiMethods.js";
 import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
+import { getPathname } from "./utils/getPathname.js";
 
 const server = http.createServer(async (req, res) => {
     try {
+        const pathname = getPathname(req.url)
+        req.pathname = pathname
         // Static files
-        if (req.url !== "/api" && !req.url.startsWith("/api/")) {
+        if (pathname !== "/api" && !pathname.startsWith("/api/")) {
             req.api = false;
             if (req.method === "GET") {
                 return await serveStatic(req, res);

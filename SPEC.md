@@ -341,6 +341,101 @@ sends none.
 
 Build in this order. Each one ends with something you can see working.
 
+### Schedule
+
+One 3-hour session a day, with one break this week and two a week after that. One milestone each, except M3, which is the biggest and gets two.
+
+| | Session | Milestone | Deadline |
+|---|---|---|---|
+| [ ] | S1 | M3, first half: accept and check a new todo | Tue 22 Dec 2026 |
+| [ ] | S2 | M3, second half: save it safely | Wed 23 Dec 2026 |
+| [ ] | S3 | M4: update and delete | Thu 24 Dec 2026 |
+| | Break | | Fri 25 Dec 2026 |
+| [ ] | S4 | M5: filter, search, sort and count | Sat 26 Dec 2026 |
+| [ ] | S5 | M6: live events | Sun 27 Dec 2026 |
+| [ ] | S6 | M7: break it | Mon 28 Dec 2026 |
+| | Break | | Tue 29 Dec 2026 |
+| [ ] | Spare | Anything unfinished, otherwise a stretch goal | Wed 30 Dec 2026 |
+
+**Rules**
+
+- Start with the first task listed, not with rereading the spec.
+- Stuck for 20 minutes? Ask for a hint.
+- When the time is up, stop, commit, and write down the next step. Leftovers go to the spare session, not
+  the next one.
+- Missed a day? It becomes your next break: do that session the day after, and work through the break
+  instead. Don't double up.
+
+**S1: accept and check a new todo** (sections 4.1, 5.1, 6.3)
+
+| Time | Task |
+|---|---|
+| 0:00 to 0:20 | Commit your current work. Then fix starting from another folder: run `node C:\Users\clbho\scrimba\terminalTODO\server.js` from `C:\` |
+| 0:20 to 1:15 | Read the body: Content-Type (415), size (413), JSON (400) |
+| 1:15 to 2:00 | Check the fields. Errors carry your own `message` and the right `field` |
+| 2:00 to 2:40 | Clean `text` |
+| 2:40 to 3:00 | Run the checks, commit |
+
+Finished when `POST /api/todos` replies 201 with a complete todo, and every M3 check passes except
+"survives a restart" and "20 different ids". Nothing is saved yet.
+
+**S2: save it safely** (section 8)
+
+| Time | Task |
+|---|---|
+| 0:00 to 0:20 | On paper: the shape of the file, and where the next id comes from |
+| 0:20 to 1:10 | Save a new todo and load it back after a restart |
+| 1:10 to 2:00 | Requests that arrive together (8.6), and failed writes (8.5) |
+| 2:00 to 2:40 | Crashes halfway through a write (8.7), and a missing or invalid file at startup (8.2, 8.3) |
+| 2:40 to 3:00 | Run the checks, commit |
+
+Finished when every M3 check passes.
+
+**S3: update and delete** (sections 6.4 to 6.6)
+
+| Time | Task |
+|---|---|
+| 0:00 to 1:20 | PATCH, reusing the field checks from S1 |
+| 1:20 to 1:50 | The `completedAt` and `updatedAt` rules |
+| 1:50 to 2:35 | Delete one, then delete every done todo |
+| 2:35 to 3:00 | Run the checks, commit |
+
+Finished when every M4 check passes.
+
+**S4: filter, search, sort and count** (sections 6.1 and 6.7)
+
+| Time | Task |
+|---|---|
+| 0:00 to 0:40 | Read and check the query parameters, repeated and empty ones included (5.1.7) |
+| 0:40 to 1:20 | Filters and search |
+| 1:20 to 1:55 | Sorting, with ties |
+| 1:55 to 2:35 | Stats |
+| 2:35 to 3:00 | Run the checks, commit |
+
+Finished when every M5 check passes.
+
+**S5: live events** (section 7)
+
+| Time | Task |
+|---|---|
+| 0:00 to 0:45 | One tab connects and gets `ready` |
+| 0:45 to 1:30 | Several tabs: `presence`, and forgetting closed ones |
+| 1:30 to 2:20 | Send an event after each successful change |
+| 2:20 to 2:35 | The 15-second comment line |
+| 2:35 to 3:00 | Run the checks, commit |
+
+Finished when every M6 check passes.
+
+**S6: break it**
+
+| Time | Task |
+|---|---|
+| 0:00 to 1:45 | Go through the M7 checks and fix what breaks |
+| 1:45 to 2:30 | Run the checks from M1 to M6 again |
+| 2:30 to 3:00 | Delete commented-out code and leftover logs, commit |
+
+Finished when every box in section 9 is ticked.
+
 ### M1: Serve the frontend (sections 2 and 3)
 
 Think first:
