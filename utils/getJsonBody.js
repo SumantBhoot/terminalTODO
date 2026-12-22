@@ -9,6 +9,14 @@ export async function getJsonBody(req) {
         });
     }
 
+    const validationError = new AppError("Not an object", {
+            errorCode: ERROR_CODES.VALIDATION
+        });
+
+    const invalidJsonError = new AppError("Not a valid json body", {
+            errorCode: ERROR_CODES.INVALID_JSON,
+        });
+
     req.setEncoding("utf-8");
     let obj;
     try {
@@ -20,21 +28,16 @@ export async function getJsonBody(req) {
         if (!body) {
             throw new Error("Empty Body");
         }
-
         obj = JSON.parse(body);
-        if (Object.keys(obj).length === 0) {
-            throw new Error("Empty Object");
-        }
     } catch (err) {
-        throw new AppError("Not a valid json body", {
-            errorCode: ERROR_CODES.INVALID_JSON,
-        });
+        throw invalidJsonError
     }
 
     if (!isValidObject(obj)) {
-        throw new AppError("Not an object", {
-            errorCode: ERROR_CODES.VALIDATION
-        })
+        throw validationError
+    }
+    if (Object.keys(obj).length === 0) {
+        throw invalidJsonError
     }
     return obj;
 }
