@@ -11,7 +11,7 @@ export function validateApiMethods(req) {
 
     const method = req.method;
     const { main, id } = req.decodedUrl;
-    const allowedMethods = id ? METHODS_MAP["id"] : METHODS_MAP[main]
+    const allowedMethods = id !== undefined ? METHODS_MAP["id"] : METHODS_MAP[main]
     if (allowedMethods?.indexOf(method) < 0) {
         throw new AppError("method not allowed for the request", {
             errorCode: ERROR_CODES.METHOD_NOT_ALLOWED,

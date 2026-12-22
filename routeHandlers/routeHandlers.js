@@ -8,6 +8,8 @@ import { decodeURL } from "../utils/decodeURL.js";
 import { AppError, ERROR_CODES, isNotFoundErrorCode } from "../errorHandler/errorHandler.js";
 import { sendApiResponse } from "../utils/sendApiResponse.js";
 import { getTodo, getTodos } from "../utils/getTodos.js";
+import { getJsonBody } from "../utils/getJsonBody.js";
+
 
 export async function serveStatic(req, res) {
     const url = decodeURL(req);
@@ -53,82 +55,22 @@ export async function getHandler(req, res) {
             count: todos.length,
             total
         });
-        
-        // try {
-        //     const filePath = path.join("data", "todos.json");
-        //     const todos = JSON.parse(await fs.readFile(filePath, "utf-8"));
-
-        //     if (segments.length === 3) {
-        //         return sendResponse(
-        //             res,
-        //             JSON.stringify({
-        //                 todos,
-        //                 count: todos.length,
-        //                 total: todos.length,
-        //             }),
-        //             200,
-        //             {
-        //                 "Content-Type": getContentType(".json"),
-        //                 "Cache-Control": "no-store",
-        //             },
-        //         );
-        //     }
-
-        //     const todoId = parseInteger(segments[3]);
-        //     const todo = todos.find((currTodo) => currTodo.id === todoId);
-        //     if (todo) {
-        //         return sendResponse(res, JSON.stringify({ todo }), 200, {
-        //             "Content-Type": getContentType(".json"),
-        //             "Cache-Control": "no-store",
-        //         });
-        //     }
-        //     return sendResponse(
-        //         res,
-        //         JSON.stringify({
-        //             error: {
-        //                 code: "NOT_FOUND",
-        //                 message: `No such todo found`,
-        //             },
-        //         }),
-        //         404,
-        //         {
-        //             "Content-Type": getContentType(".json"),
-        //             "Cache-Control": "no-store",
-        //         },
-        //     );
-        // } catch (err) {
-        //     console.log(err);
-        //     return sendResponse(
-        //         res,
-        //         JSON.stringify({
-        //             error: {
-        //                 code: "INTERNAL",
-        //                 message:
-        //                     "Sorry, there is a Glitch in the Matrix. Please try again after some time.",
-        //             },
-        //         }),
-        //         500,
-        //         {
-        //             "Content-Type": getContentType(".json"),
-        //             "Cache-Control": "no-store",
-        //         },
-        //     );
-        // }
     }
     else if (main === 'stats') {
-
+        // console.log(`GET: ${req.url}`)
     }
     else if (main === 'events') {
-
+        // console.log(`GET: ${req.url}`)
     }
     else {
         console.error(`getHandler getting invalid main: ${main}`)
     }
-    //   console.log(`GET: ${req.url}`)
+    return;
 }
 
 export async function postHandler(req, res) {
     console.log(`POST: ${req.url}`);
+    const body = await getJsonBody(req);
 }
 
 export async function patchHandler(req, res) {

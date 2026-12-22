@@ -11,6 +11,7 @@ import { validateApiRoute } from "./utils/validateApiRoute.js";
 import { validateApiMethods } from "./utils/validateApiMethods.js";
 import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
 import { getPathname } from "./utils/getPathname.js";
+import { validateContentType } from "./utils/validateContentType.js";
 
 const server = http.createServer(async (req, res) => {
     try {
@@ -37,14 +38,17 @@ const server = http.createServer(async (req, res) => {
         if (req.method === "GET") {
             return await getHandler(req, res);
         }
+        if (req.method === "DELETE") {
+            return await deleteHandler(req, res);
+        }
+
+        validateContentType(req)
+
         if (req.method === "POST") {
             return await postHandler(req, res);
         }
         if (req.method === "PATCH") {
             return await patchHandler(req, res);
-        }
-        if (req.method === "DELETE") {
-            return await deleteHandler(req, res);
         }
 
     } catch (err) {

@@ -47,7 +47,7 @@ const ERRORS = {
     UNSUPPORTED_MEDIA_TYPE: {
         statusCode: 415,
         errorCode: "UNSUPPORTED_MEDIA_TYPE",
-        message: "The request content type is not supported.",
+        message: "The request content type is not supported. Allowed content types: 'application/json ...'",
     },
     INTERNAL: {
         statusCode: 500,
