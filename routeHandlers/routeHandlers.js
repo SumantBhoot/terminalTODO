@@ -1,14 +1,13 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { getContentType } from "../utils/getContentType.js";
-import { BASE_URL } from "../config.js";
 import { sendResponse } from "../utils/sendResponse.js";
-import { parseInteger } from "../utils/parseInteger.js";
 import { decodeURL } from "../utils/decodeURL.js";
 import { AppError, ERROR_CODES, isNotFoundErrorCode } from "../errorHandler/errorHandler.js";
 import { sendApiResponse } from "../utils/sendApiResponse.js";
 import { getTodo, getTodos } from "../utils/getTodos.js";
 import { getJsonBody } from "../utils/getJsonBody.js";
+import { validateFields } from "../utils/validateFields.js";
 
 
 export async function serveStatic(req, res) {
@@ -71,6 +70,10 @@ export async function getHandler(req, res) {
 export async function postHandler(req, res) {
     console.log(`POST: ${req.url}`);
     const body = await getJsonBody(req);
+    req.body = validateFields(body);
+
+    console.log(req.body);
+    // const todo = await createTodo(req.body);
 }
 
 export async function patchHandler(req, res) {

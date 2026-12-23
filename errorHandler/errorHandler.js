@@ -24,9 +24,13 @@ const ERRORS = {
         errorCode: "VALIDATION",
         message:
             "The request body is missing required fields or contains invalid data.",
-        // fields: {
-
-        // } TODO
+        fields: {
+            text: "text can contain only 1-200 clean characters",
+            status: 'status must be one of the following: "pending", "in_progress", or "done"',
+            priority:
+                'priority must be one of the following: "medium", "high", or "low"',
+            tag: 'tag can only contain 1-20 characters from "a-z", "1-9" and "-"',
+        },
     },
     NOT_FOUND: {
         statusCode: 404,
@@ -47,7 +51,8 @@ const ERRORS = {
     UNSUPPORTED_MEDIA_TYPE: {
         statusCode: 415,
         errorCode: "UNSUPPORTED_MEDIA_TYPE",
-        message: "The request content type is not supported. Allowed content types: 'application/json ...'",
+        message:
+            "The request content type is not supported. Allowed content types: 'application/json ...'",
     },
     INTERNAL: {
         statusCode: 500,
@@ -92,7 +97,7 @@ export class AppError extends Error {
 
 export function isNotFoundErrorCode(errorCode) {
     const notFoundErrCodes = ["ENOENT", "EISDIR", "ENOTDIR"];
-    return (notFoundErrCodes.indexOf(errorCode) >= 0);
+    return notFoundErrCodes.indexOf(errorCode) >= 0;
 }
 
 export function handleError(res, err) {
@@ -119,14 +124,20 @@ export function handleError(res, err) {
     }
 
     const error = ERRORS[errorCode];
+    const errObj = {
+        code: errorCode,
+        message: error.message,
+    };
+    // "field" is only present on VALIDATION errors that concern a single field.
+    if (field) {
+        errObj.field = field;
+        errObj.message = error['fields'][field];
+    }
+
     sendApiResponse(
         res,
         JSON.stringify({
-            error: {
-                code: errorCode,
-                message: error.message,
-                // "field" is only present on VALIDATION errors that concern a single field.
-            },
+            error: errObj,
         }),
         error.statusCode,
         headers,

@@ -493,10 +493,10 @@ Done when:
 
 - [ ] `buy oat milk #home !high` adds a todo that survives a restart
 - [ ] Every row of the table in 4.1 behaves as listed
-- [ ] `! POST /api/todos {"text": oops}` gives 400 `INVALID_JSON`
-- [ ] `! POST /api/todos null` and `! POST /api/todos []` give 400 `VALIDATION`
-- [ ] `! POST /api/todos --type text/plain hi` gives 415
-- [ ] `! POST /api/todos {"text":"x","id":99}` gives 400 `VALIDATION`
+- [x] `! POST /api/todos {"text": oops}` gives 400 `INVALID_JSON`
+- [x] `! POST /api/todos null` and `! POST /api/todos []` give 400 `VALIDATION`
+- [x] `! POST /api/todos --type text/plain hi` gives 415
+- [x] `! POST /api/todos {"text":"x","id":99}` gives 400 `VALIDATION`
 - [ ] Pasting this in the DevTools console adds 20 todos with 20 different ids:
 
 ```js
@@ -507,7 +507,7 @@ await Promise.all(Array.from({ length: 20 }, (_, i) => fetch('/api/todos', {
 })));
 ```
 
-- [ ] This gives 413:
+- [x] This gives 413:
 
 ```js
 (await fetch('/api/todos', {
