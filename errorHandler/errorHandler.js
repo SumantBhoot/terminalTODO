@@ -25,7 +25,7 @@ const ERRORS = {
         message:
             "The request body is missing required fields or contains invalid data.",
         fields: {
-            text: "text can contain only 1-200 clean characters",
+            text: "text is required and it can contain only 1-200 clean characters",
             status: 'status must be one of the following: "pending", "in_progress", or "done"',
             priority:
                 'priority must be one of the following: "medium", "high", or "low"',

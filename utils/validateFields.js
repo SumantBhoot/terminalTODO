@@ -59,6 +59,12 @@ export function validateFields(body) {
         cleanBody[key] = val;
     })
 
+    if (cleanBody['text'] === undefined) {
+        throw new AppError('Request body must contain text field', {
+            errorCode: ERROR_CODES.VALIDATION,
+            field: 'text'
+        });
+    }
     return cleanBody
 }
 

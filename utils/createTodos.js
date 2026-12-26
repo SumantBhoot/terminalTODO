@@ -1,3 +1,0 @@
-export function createTodos(todoList=[]) {
-    
-}
