@@ -343,28 +343,29 @@ Build in this order. Each one ends with something you can see working.
 
 ### Schedule
 
-One 3-hour session a day, with a break after every three. One milestone each, except M3, which is the
-biggest and gets two. The order is fixed, the dates are not.
+Three backend days, three CS fundamentals days, then Sunday off. One 3-hour session per backend day. The
+order of the sessions is fixed, and only the end of a block has a deadline.
 
-| | Session | Milestone | Deadline | Planned for |
+| | Session | Milestone | Block | Block deadline |
 |---|---|---|---|---|
-| [x] | S1 | M3, first half: accept and check a new todo | | Done |
-| [ ] | S2 | M3, second half: save it safely | 29 Dec 2026 | Tue 29 Dec 2026 |
-| [ ] | S3 | M4: update and delete | 1 day after S2 is done | Wed 30 Dec 2026 |
-| [ ] | S4 | M5: filter, search, sort and count | 1 day after S3 is done | Thu 31 Dec 2026 |
-| [ ] | S5 | M6: live events | 2 days after S4 is done (break between) | Sat 2 Jan 2027 |
-| [ ] | S6 | M7: break it | 1 day after S5 is done | Sun 3 Jan 2027 |
-| [ ] | Spare | Anything unfinished, otherwise a stretch goal | 1 day after S6 is done | Mon 4 Jan 2027 |
+| [x] | S1 | M3, first half: accept and check a new todo | Done | |
+| [ ] | S2 | M3, second half: save it safely | 1 | Wed 30 Dec 2026 |
+| [ ] | S3 | M4: update and delete | 1 | Wed 30 Dec 2026 |
+| [ ] | S4 | M5: filter, search, sort and count | 1 | Wed 30 Dec 2026 |
+| | CS fundamentals | Thu 31 Dec to Sat 2 Jan, then Sunday off | | |
+| [ ] | S5 | M6: live events | 2 | Wed 6 Jan 2027 |
+| [ ] | S6 | M7: break it | 2 | Wed 6 Jan 2027 |
+| [ ] | Spare | Leftovers, otherwise a stretch goal | 2 | Wed 6 Jan 2027 |
 
 **Rules**
 
 - Start with the first task listed, not with rereading the spec.
 - Stuck for 20 minutes? Ask for a hint.
 - When the time is up, stop, commit, and write down the next step.
-- The Deadline column is the one that counts. "Planned for" only shows the dates if nothing slips.
-- Missed a deadline? Carry on with the same session on your next free day. Later deadlines count from
-  the day you finish, so they move by themselves. Don't double up to catch up.
-- Finished a session? Tick it and write the date you finished in place of its deadline.
+- A session that runs over continues on the next backend day of the same block.
+- Block over but not finished? Switch to CS anyway. The leftovers go first in the next backend block, and
+  the spare session absorbs the delay.
+- Still not finished after block 2? Add another block, Monday to Wednesday of the next week.
 
 **S1: accept and check a new todo** (sections 4.1, 5.1, 6.3)
 
