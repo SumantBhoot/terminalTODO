@@ -343,28 +343,28 @@ Build in this order. Each one ends with something you can see working.
 
 ### Schedule
 
-One 3-hour session a day, with one break this week and two a week after that. One milestone each, except M3, which is the biggest and gets two.
+One 3-hour session a day, with a break after every three. One milestone each, except M3, which is the
+biggest and gets two. The order is fixed, the dates are not.
 
-| | Session | Milestone | Deadline |
-|---|---|---|---|
-| [ ] | S1 | M3, first half: accept and check a new todo | Tue 22 Dec 2026 |
-| [ ] | S2 | M3, second half: save it safely | Wed 23 Dec 2026 |
-| [ ] | S3 | M4: update and delete | Thu 24 Dec 2026 |
-| | Break | | Fri 25 Dec 2026 |
-| [ ] | S4 | M5: filter, search, sort and count | Sat 26 Dec 2026 |
-| [ ] | S5 | M6: live events | Sun 27 Dec 2026 |
-| [ ] | S6 | M7: break it | Mon 28 Dec 2026 |
-| | Break | | Tue 29 Dec 2026 |
-| [ ] | Spare | Anything unfinished, otherwise a stretch goal | Wed 30 Dec 2026 |
+| | Session | Milestone | Deadline | Planned for |
+|---|---|---|---|---|
+| [x] | S1 | M3, first half: accept and check a new todo | | Done |
+| [ ] | S2 | M3, second half: save it safely | 29 Dec 2026 | Tue 29 Dec 2026 |
+| [ ] | S3 | M4: update and delete | 1 day after S2 is done | Wed 30 Dec 2026 |
+| [ ] | S4 | M5: filter, search, sort and count | 1 day after S3 is done | Thu 31 Dec 2026 |
+| [ ] | S5 | M6: live events | 2 days after S4 is done (break between) | Sat 2 Jan 2027 |
+| [ ] | S6 | M7: break it | 1 day after S5 is done | Sun 3 Jan 2027 |
+| [ ] | Spare | Anything unfinished, otherwise a stretch goal | 1 day after S6 is done | Mon 4 Jan 2027 |
 
 **Rules**
 
 - Start with the first task listed, not with rereading the spec.
 - Stuck for 20 minutes? Ask for a hint.
-- When the time is up, stop, commit, and write down the next step. Leftovers go to the spare session, not
-  the next one.
-- Missed a day? It becomes your next break: do that session the day after, and work through the break
-  instead. Don't double up.
+- When the time is up, stop, commit, and write down the next step.
+- The Deadline column is the one that counts. "Planned for" only shows the dates if nothing slips.
+- Missed a deadline? Carry on with the same session on your next free day. Later deadlines count from
+  the day you finish, so they move by themselves. Don't double up to catch up.
+- Finished a session? Tick it and write the date you finished in place of its deadline.
 
 **S1: accept and check a new todo** (sections 4.1, 5.1, 6.3)
 
