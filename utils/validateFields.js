@@ -29,47 +29,55 @@ export function validateFields(body) {
         },
     };
 
-    const cleanBody = {}
+    const cleanBody = {};
 
-    Object.keys(body).forEach(field => {
-        let val = body[field]
-        const key = field.toLowerCase();
-        const fieldObj = ALLOWED_FIELDS[key]
+    Object.keys(body).forEach((field) => {
+        let val = body[field];
+        const key = field;
+        const fieldObj =
+            ALLOWED_FIELDS[
+                Object.keys(ALLOWED_FIELDS).find((currKey) => currKey === key)
+            ];
         if (!fieldObj) {
-            throw new AppError(`Unknown field found in request body: ${field}`, {
-                errorCode: ERROR_CODES.VALIDATION
-            })
+            throw new AppError(
+                `Unknown field found in request body: ${field}`,
+                {
+                    errorCode: ERROR_CODES.VALIDATION,
+                },
+            );
         }
-        if (key === 'text' && typeof val === 'string') {
+        if (key === "text" && typeof val === "string") {
             val = cleanText(val);
         }
         const { type, maxLength, allowed, canBeNull } = fieldObj;
         if (
             (val === null && !canBeNull) ||
-            (typeof val !== type) ||
-            (maxLength && val.length > maxLength) ||
-            (allowed && !isAllowed(val, allowed))
+            (val !== null &&
+                (typeof val !== type ||
+                    val.length < 1 ||
+                    (maxLength && val.length > maxLength) ||
+                    (allowed && !isAllowed(val, allowed))))
         ) {
-            throw new AppError('Request body contains invalid data', {
+            throw new AppError("Request body contains invalid data", {
                 errorCode: ERROR_CODES.VALIDATION,
-                field: key
-            })
+                field: key,
+            });
         }
 
         cleanBody[key] = val;
-    })
+    });
 
-    if (cleanBody['text'] === undefined) {
-        throw new AppError('Request body must contain text field', {
+    if (cleanBody["text"] === undefined) {
+        throw new AppError("Request body must contain text field", {
             errorCode: ERROR_CODES.VALIDATION,
-            field: 'text'
+            field: "text",
         });
     }
-    return cleanBody
+    return cleanBody;
 }
 
 function isAllowed(val, allowed) {
-    if (typeof allowed === 'string') {
+    if (typeof allowed === "string") {
         for (const ch of val) {
             if (allowed.indexOf(ch) < 0) {
                 return false;

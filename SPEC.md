@@ -349,7 +349,7 @@ order of the sessions is fixed, and only the end of a block has a deadline.
 | | Session | Milestone | Block | Block deadline |
 |---|---|---|---|---|
 | [x] | S1 | M3, first half: accept and check a new todo | Done | |
-| [ ] | S2 | M3, second half: save it safely | 1 | Wed 30 Dec 2026 |
+| [x] | S2 | M3, second half: save it safely | 1 | Wed 30 Dec 2026 |
 | [ ] | S3 | M4: update and delete | 1 | Wed 30 Dec 2026 |
 | [ ] | S4 | M5: filter, search, sort and count | 1 | Wed 30 Dec 2026 |
 | | CS fundamentals | Thu 31 Dec to Sat 2 Jan, then Sunday off | | |
