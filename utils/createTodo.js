@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { TODO_FILE_PATH } from "../config.js";
+import { TODO_FILE_PATH, TODO_TEMP_PATH } from "../config.js";
 import { getTodos } from "./getTodos.js";
 
 /**
@@ -43,13 +43,13 @@ async function addTodo({
         updatedAt: timestamp,
         completedAt: status === "done" ? timestamp : null,
     };
-
     await fs.writeFile(
-        TODO_FILE_PATH,
+        TODO_TEMP_PATH,
         JSON.stringify({
             todos: [...todos, newTodo],
             freeId: freeId + 1,
         }),
     );
+    await fs.rename(TODO_TEMP_PATH, TODO_FILE_PATH)
     return newTodo;
 }
