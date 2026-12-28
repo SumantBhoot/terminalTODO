@@ -1,5 +1,6 @@
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 import { decodeURL } from "./decodeURL.js";
+import { parseInteger } from "./parseInteger.js";
 
 export async function validateApiRoute(req) {
     const pathname = req.pathname;
@@ -27,7 +28,11 @@ export async function validateApiRoute(req) {
     decodedUrl.main = main;
     if (main === "todos") {
         if (segments.length === 3) {
-            const todoId = segments[2];
+            let todoId = segments[2];
+            try {
+                todoId = parseInteger(todoId)
+            }
+            catch {}
             decodedUrl.id = todoId
         }
     } else if (

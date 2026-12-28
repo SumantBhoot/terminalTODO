@@ -45,12 +45,12 @@ export async function getTodo(id) {
             errorCode: ERROR_CODES.NOT_FOUND,
         });
     }
-    const { todos } = await getTodos();
+    const { todos, freeId } = await getTodos();
     const todo = todos.find((currTodo) => currTodo.id === id);
     if (!todo) {
         throw new AppError("todo not found", {
             errorCode: ERROR_CODES.NOT_FOUND,
         });
     }
-    return todo;
+    return { todo, todos, freeId };
 }

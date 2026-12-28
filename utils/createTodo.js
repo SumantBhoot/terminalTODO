@@ -1,6 +1,6 @@
-import fs from "node:fs/promises";
-import { TODO_FILE_PATH, TODO_TEMP_PATH } from "../config.js";
 import { getTodos } from "./getTodos.js";
+import { addToQueue, getLastFinished } from "../queue/writeQueue.js";
+import { writeTodoFile } from "./writeTodoFile.js";
 
 /**
  * 
@@ -16,11 +16,9 @@ import { getTodos } from "./getTodos.js";
     }
  */
 
-let lastFinished = Promise.resolve();
-
 export async function createTodo(todo) {
-    const result = lastFinished.then(() => addTodo(todo));
-    lastFinished = result.catch(() => {});
+    const result = getLastFinished().then(() => addTodo(todo));
+    addToQueue(result);
     return result;
 }
 
@@ -43,13 +41,9 @@ async function addTodo({
         updatedAt: timestamp,
         completedAt: status === "done" ? timestamp : null,
     };
-    await fs.writeFile(
-        TODO_TEMP_PATH,
-        JSON.stringify({
-            todos: [...todos, newTodo],
-            freeId: freeId + 1,
-        }),
-    );
-    await fs.rename(TODO_TEMP_PATH, TODO_FILE_PATH)
+    await writeTodoFile({
+        todos: [...todos, newTodo],
+        freeId: freeId + 1,
+    });
     return newTodo;
 }

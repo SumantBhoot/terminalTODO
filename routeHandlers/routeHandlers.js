@@ -13,6 +13,7 @@ import { getTodo, getTodos } from "../utils/getTodos.js";
 import { getJsonBody } from "../utils/getJsonBody.js";
 import { validateFields } from "../utils/validateFields.js";
 import { createTodo } from "../utils/createTodo.js";
+import { updateTodo } from "../utils/updateTodo.js";
 
 export async function serveStatic(req, res) {
     const url = decodeURL(req);
@@ -48,7 +49,7 @@ export async function getHandler(req, res) {
     const { pathname, searchParams, main, id } = req.decodedUrl;
     if (main === "todos") {
         if (id !== undefined) {
-            const todo = await getTodo(id);
+            const { todo } = await getTodo(id);
             return sendApiResponse(res, { todo });
         }
 
@@ -69,13 +70,10 @@ export async function getHandler(req, res) {
 }
 
 export async function postHandler(req, res) {
-    console.log(`POST: ${req.url}`);
 
     const body = await getJsonBody(req);
-    req.body = validateFields(body);
+    req.body = validateFields(body, { text: true });
     const todo = await createTodo(req.body);
-
-    console.log(todo);
 
     sendApiResponse(res, { todo }, 201, {
         Location: `/api/todos/${todo.id}`,
@@ -84,6 +82,15 @@ export async function postHandler(req, res) {
 
 export async function patchHandler(req, res) {
     console.log(`PATCH: ${req.url}`);
+
+    const { id } = req.decodedUrl;
+
+    const body = await getJsonBody(req);
+    req.body = validateFields(body);
+    const todo = await updateTodo(id, req.body)
+
+    sendApiResponse(res, { todo }, 200)
+
 }
 
 export async function deleteHandler(req, res) {

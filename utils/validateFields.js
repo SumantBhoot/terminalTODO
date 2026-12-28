@@ -1,7 +1,7 @@
 import { AppError, ERROR_CODES } from "../errorHandler/errorHandler.js";
 import { cleanText } from "./cleanText.js";
 
-export function validateFields(body) {
+export function validateFields(body, required={}) {
     /**
         text	    string	        client	    1 to 200 characters after cleaning (4.1)
         status	    string	        client	    pending, in_progress or done. Default pending
@@ -33,10 +33,9 @@ export function validateFields(body) {
 
     Object.keys(body).forEach((field) => {
         let val = body[field];
-        const key = field;
         const fieldObj =
             ALLOWED_FIELDS[
-                Object.keys(ALLOWED_FIELDS).find((currKey) => currKey === key)
+                Object.keys(ALLOWED_FIELDS).find((currKey) => currKey === field)
             ];
         if (!fieldObj) {
             throw new AppError(
@@ -46,7 +45,7 @@ export function validateFields(body) {
                 },
             );
         }
-        if (key === "text" && typeof val === "string") {
+        if (field === "text" && typeof val === "string") {
             val = cleanText(val);
         }
         const { type, maxLength, allowed, canBeNull } = fieldObj;
@@ -60,14 +59,14 @@ export function validateFields(body) {
         ) {
             throw new AppError("Request body contains invalid data", {
                 errorCode: ERROR_CODES.VALIDATION,
-                field: key,
+                field
             });
         }
 
-        cleanBody[key] = val;
+        cleanBody[field] = val;
     });
 
-    if (cleanBody["text"] === undefined) {
+    if (required["text"] && cleanBody["text"] === undefined) {
         throw new AppError("Request body must contain text field", {
             errorCode: ERROR_CODES.VALIDATION,
             field: "text",
