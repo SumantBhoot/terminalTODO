@@ -3,12 +3,16 @@ import fs from "node:fs/promises";
 import { getContentType } from "../utils/getContentType.js";
 import { sendResponse } from "../utils/sendResponse.js";
 import { decodeURL } from "../utils/decodeURL.js";
-import { AppError, ERROR_CODES, isNotFoundErrorCode } from "../errorHandler/errorHandler.js";
+import {
+    AppError,
+    ERROR_CODES,
+    isNotFoundErrorCode,
+} from "../errorHandler/errorHandler.js";
 import { sendApiResponse } from "../utils/sendApiResponse.js";
 import { getTodo, getTodos } from "../utils/getTodos.js";
 import { getJsonBody } from "../utils/getJsonBody.js";
 import { validateFields } from "../utils/validateFields.js";
-
+import { createTodo } from "../utils/createTodo.js";
 
 export async function serveStatic(req, res) {
     const url = decodeURL(req);
@@ -39,41 +43,43 @@ export async function serveStatic(req, res) {
         throw err;
     }
 }
-// M2: Read todos (sections 4, 5.2, 5.3, 6.1 without parameters, 6.2)
+
 export async function getHandler(req, res) {
     const { pathname, searchParams, main, id } = req.decodedUrl;
-    if (main === 'todos') {
+    if (main === "todos") {
         if (id !== undefined) {
-            const todo = await getTodo(id)
-            return sendApiResponse(res, { todo })
+            const todo = await getTodo(id);
+            return sendApiResponse(res, { todo });
         }
 
-        const { todos, total } = await getTodos()
+        const { todos, total } = await getTodos();
         return sendApiResponse(res, {
             todos,
             count: todos.length,
-            total
+            total,
         });
-    }
-    else if (main === 'stats') {
+    } else if (main === "stats") {
         // console.log(`GET: ${req.url}`)
-    }
-    else if (main === 'events') {
+    } else if (main === "events") {
         // console.log(`GET: ${req.url}`)
-    }
-    else {
-        console.error(`getHandler getting invalid main: ${main}`)
+    } else {
+        console.error(`getHandler getting invalid main: ${main}`);
     }
     return;
 }
 
 export async function postHandler(req, res) {
     console.log(`POST: ${req.url}`);
+
     const body = await getJsonBody(req);
     req.body = validateFields(body);
+    const todo = await createTodo(req.body);
 
-    console.log(req.body);
-    // const todo = await createTodo(req.body);
+    console.log(todo);
+
+    sendApiResponse(res, { todo }, 201, {
+        Location: `/api/todos/${todo.id}`,
+    });
 }
 
 export async function patchHandler(req, res) {

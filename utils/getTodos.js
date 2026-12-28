@@ -1,4 +1,3 @@
-import path from "node:path";
 import fs from "node:fs/promises";
 import { parseInteger } from "./parseInteger.js";
 import {
@@ -6,18 +5,35 @@ import {
     ERROR_CODES,
     isNotFoundErrorCode,
 } from "../errorHandler/errorHandler.js";
+import { createTodoFile } from "./createTodoFile.js";
+import { TODO_FILE_PATH } from "../config.js";
 
 export async function getTodos(filters = {}) {
+    const INVALID_DATA = "INVALID_DATA";
     try {
-        const filePath = path.join("data", "todos.json");
-        const todos = JSON.parse(await fs.readFile(filePath, "utf-8"));
-        return { todos, total: todos.length };
+        const data = JSON.parse(await fs.readFile(TODO_FILE_PATH, "utf-8"));
+        if (!data || !Array.isArray(data["todos"]) || !Number.isSafeInteger(data["freeId"]) || data["freeId"] < 1 ) {
+            throw new Error(INVALID_DATA);
+        }
+        const { todos, freeId } = data;
+        return { todos, total: todos.length, freeId };
     } catch (err) {
         if (isNotFoundErrorCode(err.code)) {
-            // call createTodos()
-            return;
+            await createTodoFile();
+            return await getTodos();
         }
-        throw err;
+        // Just for server console
+        let msg = `Can't start ${TODO_FILE_PATH}`
+        if (err.code) {
+            msg = `Error while reading the file ${TODO_FILE_PATH}`
+        } 
+        else if (err.message === INVALID_DATA) {
+            msg = `There is invalid data in ${TODO_FILE_PATH}`
+        }
+        else if (err instanceof SyntaxError) {
+            msg = `Syntax error in ${TODO_FILE_PATH}`
+        }
+        throw new Error(`${msg}: ${err.message}`, { cause: err });
     }
 }
 

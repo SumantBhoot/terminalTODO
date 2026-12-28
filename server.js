@@ -9,32 +9,49 @@ import {
 } from "./routeHandlers/routeHandlers.js";
 import { validateApiRoute } from "./utils/validateApiRoute.js";
 import { validateApiMethods } from "./utils/validateApiMethods.js";
-import { AppError, handleError, ERROR_CODES } from "./errorHandler/errorHandler.js";
+import {
+    AppError,
+    handleError,
+    ERROR_CODES,
+} from "./errorHandler/errorHandler.js";
 import { getPathname } from "./utils/getPathname.js";
 import { validateContentType } from "./utils/validateContentType.js";
+import { getTodos } from "./utils/getTodos.js";
+
+try {
+    // for checking validity and creating todos file if does not exists in the begining
+    await getTodos();
+} catch (err) {
+    console.error(err.message)
+    process.exit(1)
+}
 
 const server = http.createServer(async (req, res) => {
     try {
-        const pathname = getPathname(req.url)
-        req.pathname = pathname
+        const pathname = getPathname(req.url);
+        req.pathname = pathname;
         // Static files
         if (pathname !== "/api" && !pathname.startsWith("/api/")) {
             req.api = false;
             if (req.method === "GET") {
                 return await serveStatic(req, res);
             }
-            throw new AppError("Only GET methods allowed for static file requests", {
-                errorCode: ERROR_CODES.METHOD_NOT_ALLOWED,
-                headers: { allow: "GET" },
-                api: false
-            })
+            throw new AppError(
+                "Only GET methods allowed for static file requests",
+                {
+                    errorCode: ERROR_CODES.METHOD_NOT_ALLOWED,
+                    headers: { allow: "GET" },
+                    api: false,
+                },
+            );
         }
 
         req.api = true;
-        await validateApiRoute(req)
-        // console.log(req.url, req.method, req.decodedUrl)
-        validateApiMethods(req)
-        
+
+        await validateApiRoute(req);
+
+        validateApiMethods(req);
+
         if (req.method === "GET") {
             return await getHandler(req, res);
         }
@@ -42,7 +59,7 @@ const server = http.createServer(async (req, res) => {
             return await deleteHandler(req, res);
         }
 
-        validateContentType(req)
+        validateContentType(req);
 
         if (req.method === "POST") {
             return await postHandler(req, res);
@@ -50,9 +67,8 @@ const server = http.createServer(async (req, res) => {
         if (req.method === "PATCH") {
             return await patchHandler(req, res);
         }
-
     } catch (err) {
-        return handleError(res, err)
+        return handleError(res, err);
     }
 });
 
@@ -71,5 +87,5 @@ server.on("error", (err) => {
             err.code,
         );
     }
-    process.exitCode = 1;
+    process.exit(1)
 });
