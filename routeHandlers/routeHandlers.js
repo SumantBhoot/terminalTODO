@@ -46,7 +46,7 @@ export async function serveStatic(req, res) {
 }
 
 export async function getHandler(req, res) {
-    const { pathname, searchParams, main, id } = req.decodedUrl;
+    const { searchParams, main, id } = req.decodedUrl;
     if (main === "todos") {
         if (id !== undefined) {
             const { todo } = await getTodo(id);

@@ -6,7 +6,7 @@ export function getPathname(reqUrl) {
         const url = new URL(reqUrl, BASE_URL)
         return url.pathname
     }
-    catch (err) {
+    catch {
         console.error(`Invalid req.url: ${reqUrl}`)
         throw new AppError('Invalid URL', {
             errorCode: ERROR_CODES.VALIDATION,

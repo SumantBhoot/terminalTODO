@@ -32,7 +32,9 @@ export async function validateApiRoute(req) {
             try {
                 todoId = parseInteger(todoId)
             }
-            catch {}
+            catch {
+                // todoId errors handled later not here
+            }
             decodedUrl.id = todoId
         }
     } else if (

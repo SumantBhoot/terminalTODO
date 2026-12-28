@@ -40,7 +40,7 @@ export async function getTodos(filters = {}) {
 export async function getTodo(id) {
     try {
         id = parseInteger(id);
-    } catch (err) {
+    } catch {
         throw new AppError("todo id invalid", {
             errorCode: ERROR_CODES.NOT_FOUND,
         });

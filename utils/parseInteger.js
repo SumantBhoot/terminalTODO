@@ -19,7 +19,7 @@ export function parseInteger(n) {
     let num = 0
     let idx = 0
     while (idx < n.length) {
-        let ch = n.charAt(idx)
+        const ch = n.charAt(idx)
         if (ch < '0' || ch > '9') {
             throw new Error('Non digit character present in string')
         }
