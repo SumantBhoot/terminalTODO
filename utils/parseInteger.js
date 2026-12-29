@@ -3,7 +3,10 @@ export function parseInteger(n) {
     if (typeof n === 'number') {
         const decimalPart = n % 1
         if (decimalPart !== 0) {
-            throw new Error('Decimals')
+            throw new Error('Decimals not allowed')
+        }
+        if (n < 0) {
+            throw new Error('Negative integers not allowed')
         }
         return n
     }

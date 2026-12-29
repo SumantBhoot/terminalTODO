@@ -1,36 +1,50 @@
-// function testing() {
-//     console.log("\nTesting:\n");
-//     const tests = [
-//         "buy \n milk",
-//         "<b>buy</b> milk",
-//         "hi<script>alert(1)</script>",
-//         "<img src=x onerror=alert(1)> ",
-//         "Tom & Jerry",
-//         "buy if price < 5",
-//         "naïve ☕ 日本語",
-//     ];
+import test, { describe } from "node:test";
+import assert from "node:assert/strict";
+import { cleanText } from "./cleanText.js";
 
-//     const expectedResults = [
-//         "buy milk",
-//         "buy milk",
-//         "hi",
-//         "",
-//         "Tom & Jerry",
-//         "buy if price < 5",
-//         "naïve ☕ 日本語",
-//     ];
+const tests = [
+    {
+        input: "buy \n milk",
+        expected: "buy milk",
+        description: "Remove newlines",
+    },
+    {
+        input: "<b>buy</b> milk",
+        expected: "buy milk",
+        description: "Remove HTML tags",
+    },
+    {
+        input: "hi<script>alert(1)</script>",
+        expected: "hi",
+        description: "Remove script tags",
+    },
+    {
+        input: "<img src=x onerror=alert(1)> ",
+        expected: "",
+        description: "Remove img tags",
+    },
+    {
+        input: "Tom & Jerry",
+        expected: "Tom & Jerry",
+        description: "Preserve special characters",
+    },
+    {
+        input: "buy if price < 5",
+        expected: "buy if price < 5",
+        description: "Preserve comparison operators",
+    },
+    {
+        input: "naïve ☕ 日本語",
+        expected: "naïve ☕ 日本語",
+        description: "Preserve Unicode characters",
+    },
+];
 
-//     tests.forEach((test, index) => {
-//         const cleaned = cleanText(test);
-//         console.log(
-//             `Input: ${test}\nCleaned: ${cleaned}\nExpected: ${expectedResults[index]}\n`,
-//         );
-//     });
-// }
-
-// testing();
-
-import test from "node:test"
-import assert from "node:assert/strict"
-import { cleanText } from "./cleanText.js"
-
+describe("cleanText", () => {
+    tests.forEach((text, index) => {
+        test(`test: ${index} - ${text.description}`, () => {
+            const cleaned = cleanText(text.input);
+            assert.equal(cleaned, text.expected);
+        });
+    });
+});
