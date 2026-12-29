@@ -1,5 +1,4 @@
 import { getTodos } from "./getTodos.js";
-import { addToQueue, getLastFinished } from "../queue/writeQueue.js";
 import { writeTodoFile } from "./writeTodoFile.js";
 
 /**
@@ -16,13 +15,7 @@ import { writeTodoFile } from "./writeTodoFile.js";
     }
  */
 
-export async function createTodo(todo) {
-    const result = getLastFinished().then(() => addTodo(todo));
-    addToQueue(result);
-    return result;
-}
-
-async function addTodo({
+export async function createTodo({
     text,
     status = "pending",
     priority = "medium",

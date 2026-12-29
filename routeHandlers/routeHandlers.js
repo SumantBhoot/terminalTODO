@@ -15,6 +15,7 @@ import { validateFields } from "../utils/validateFields.js";
 import { createTodo } from "../utils/createTodo.js";
 import { updateTodo } from "../utils/updateTodo.js";
 import { deleteTodo, deleteDoneTodos } from "../utils/deleteTodo.js";
+import { addToWriteQueue } from "../queue/writeQueue.js";
 
 export async function serveStatic(req, res) {
     const url = decodeURL(req);
@@ -65,7 +66,9 @@ export async function getHandler(req, res) {
     } else if (main === "events") {
         // console.log(`GET: ${req.url}`)
     } else {
-        console.error(`getHandler getting invalid main: ${main}`);
+        const msg = `getHandler getting invalid main: ${main}`;
+        console.error(msg);
+        throw new Error(msg)
     }
     return;
 }
@@ -74,7 +77,7 @@ export async function postHandler(req, res) {
 
     const body = await getJsonBody(req);
     req.body = validateFields(body, { text: true });
-    const todo = await createTodo(req.body);
+    const todo = await addToWriteQueue(createTodo, req.body);
 
     sendApiResponse(res, { todo }, 201, {
         Location: `/api/todos/${todo.id}`,
@@ -82,25 +85,20 @@ export async function postHandler(req, res) {
 }
 
 export async function patchHandler(req, res) {
-    console.log(`PATCH: ${req.url}`);
-
     const { id } = req.decodedUrl;
 
     const body = await getJsonBody(req);
     req.body = validateFields(body);
-    const todo = await updateTodo(id, req.body)
+    const todo = await addToWriteQueue(updateTodo, { id, body:req.body })
 
     sendApiResponse(res, { todo }, 200)
-
 }
 
 export async function deleteHandler(req, res) {
-    console.log(`DELETE: ${req.url}`);
-
     const { searchParams, id } = req.decodedUrl;
 
     if (id !== undefined) {
-        await deleteTodo(id)
+        await addToWriteQueue(deleteTodo, { id })
         return sendApiResponse(res,'',204)
     }
     
@@ -111,6 +109,6 @@ export async function deleteHandler(req, res) {
         })
     }
     // Only delete done todos
-    const deletedIds = await deleteDoneTodos()
+    const deletedIds = await addToWriteQueue(deleteDoneTodos)
     return sendApiResponse(res, { 'deleted': deletedIds }, 200)
 }
