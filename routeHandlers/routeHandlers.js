@@ -14,6 +14,7 @@ import { getJsonBody } from "../utils/getJsonBody.js";
 import { validateFields } from "../utils/validateFields.js";
 import { createTodo } from "../utils/createTodo.js";
 import { updateTodo } from "../utils/updateTodo.js";
+import { deleteTodo, deleteDoneTodos } from "../utils/deleteTodo.js";
 
 export async function serveStatic(req, res) {
     const url = decodeURL(req);
@@ -53,7 +54,7 @@ export async function getHandler(req, res) {
             return sendApiResponse(res, { todo });
         }
 
-        const { todos, total } = await getTodos();
+        const { todos, total } = await getTodos(searchParams);
         return sendApiResponse(res, {
             todos,
             count: todos.length,
@@ -95,4 +96,21 @@ export async function patchHandler(req, res) {
 
 export async function deleteHandler(req, res) {
     console.log(`DELETE: ${req.url}`);
+
+    const { searchParams, id } = req.decodedUrl;
+
+    if (id !== undefined) {
+        await deleteTodo(id)
+        return sendApiResponse(res,'',204)
+    }
+    
+    const { status } = searchParams;
+    if (status !== "done") {
+        throw new AppError("Can only delete status=done todos", {
+            errorCode: ERROR_CODES.VALIDATION
+        })
+    }
+    // Only delete done todos
+    const deletedIds = await deleteDoneTodos()
+    return sendApiResponse(res, { 'deleted': deletedIds }, 200)
 }

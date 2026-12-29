@@ -1,9 +1,7 @@
 let lastFinished = Promise.resolve()
 
-export function getLastFinished() {
-    return lastFinished
-}
-
-export function addToQueue(promise) {
-    lastFinished = promise.catch(() => {})
+export async function addToWriteQueue(helper, params={}) {
+    const result = lastFinished.then(() => helper(params));
+    lastFinished = result.catch(() => {})
+    return result;
 }

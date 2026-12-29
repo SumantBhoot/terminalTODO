@@ -528,11 +528,11 @@ Think first:
 
 Done when:
 
-- [ ] `/start`, `/done`, `/reopen`, `/edit`, `/priority`, `/tag`, `/delete` and `/prune` all work
+- [x] `/start`, `/done`, `/reopen`, `/edit`, `/priority`, `/tag`, `/delete` and `/prune` all work
 - [x] `/done 1` sets `completedAt`, running it again keeps it, and `/reopen 1` clears it
-- [ ] `! DELETE /api/todos` gives 400 and deletes nothing
+- [x] `! DELETE /api/todos` gives 400 and deletes nothing
 - [x] `! PATCH /api/todos/1 {}` gives 400
-- [ ] Delete the newest todo, restart, add one: its id is new
+- [x] Delete the newest todo, restart, add one: its id is new
 
 ### M5: Filter, search, sort and count (sections 6.1 and 6.7)
 

@@ -23,7 +23,7 @@ const ERRORS = {
         statusCode: 400,
         errorCode: "VALIDATION",
         message:
-            "The request body is missing required fields or contains invalid data.",
+            "The request body/url is missing required fields or contains invalid data.",
         fields: {
             text: "text is required and it can contain only 1-200 clean characters",
             status: 'status must be one of the following: "pending", "in_progress", or "done"',
